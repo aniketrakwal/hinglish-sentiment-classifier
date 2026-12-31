@@ -28,6 +28,9 @@ Notes
 - On test, LoRA r=16 (0.7515) is 0.0079 above the full fine-tune (0.7436 ± 0.0070). That is about one std of the full fine-tune's test seeds; LoRA was not better on validation, so do not read it as LoRA being better. Only LoRA r=16 and the full fine-tune were evaluated on test.
 - Time per epoch is not a clean LoRA-vs-full comparison. The LoRA r=8 seed 42 run (and the 5e-4 check run) ran while the laptop GPU was power-throttled (about 223 s and 699 s per epoch), which inflates the r=8 average (141.8 s). Unthrottled, LoRA took about 95-102 s per epoch against 108 s for the full fine-tune, because gradient checkpointing (kept the same for both) dominates the time.
 
+- SemEval-2020 ranked systems by *weighted* F1 (classes weighted by their size), not macro-F1. Weighted F1 on test, from the saved predictions in `results/predictions/` (`sklearn.metrics.f1_score(average="weighted")`, mean over seeds): TF-IDF 0.6801, BiLSTM 0.6269 ± 0.0029, HingRoBERTa full 0.7399 ± 0.0067, LoRA r=16 0.7481 ± 0.0007. The best system of the competition had 0.750.
+- The demo (`configs/demo.yaml`) serves LoRA r=16, seed 44: the LoRA setup chosen on validation, and its seed with the best validation macro-F1 (0.6814). `src/predict.py` gives the same label as the saved predictions for all 3,000 validation tweets.
+
 ## Statistical evaluation
 
 Step 8a. No model was trained and no model was chosen here. The saved probabilities (`results/predictions/`, made by `src/collect_predictions.py`) reproduce every macro-F1 above exactly. All intervals and tests below use these files.

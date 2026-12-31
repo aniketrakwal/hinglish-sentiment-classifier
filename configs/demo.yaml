@@ -1,0 +1,11 @@
+# Settings of the demo (src/predict.py and app/main.py)
+
+# The pretrained model; downloaded from the Hugging Face Hub on the first run (about 1.1 GB)
+base_model: l3cube-pune/hing-roberta
+
+# LoRA r=16 is the LoRA setup chosen on validation (results/lora_choice.txt). Of its 3 seeds, 44 has the
+# best VALIDATION macro-F1 (results/lora_per_seed.csv). The test scores played no part in this choice.
+adapter_dir: models/hing-roberta_lora_r16_lr0.0002_seed44
+
+# Same limit as in training
+max_length: 64
